@@ -1,0 +1,44 @@
+
+name: Python CI
+
+on:
+  push:
+    branches:
+      - ci/python-validation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python file syntax
+        run: python -m compileall -q python/
+
+      - name: Validate notebook JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebooks = list(Path("python").rglob("*.ipynb"))
+
+          for notebook in notebooks:
+              with notebook.open(encoding="utf-8") as file:
+                  data = json.load(file)
+
+              assert "cells" in data, f"Missing cells: {notebook}"
+              print(f"Valid notebook JSON: {notebook}")
+
+          print(f"Checked {len(notebooks)} notebooks")
+          PY
