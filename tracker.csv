@@ -1,5 +1,5 @@
 day,date,planned_hours,status,sql_score_100,python_score_100,gcp_score_100,strengths,weaknesses,revision_action,commit
-1,2026-11-26,3,GCP completed - overall day pending,,,79.17,BigQuery architecture; SQL deduplication; IAM impersonation,Performance diagnosis; DQ implementation; production scenario depth,GCP corrections 3.75/4; add DQ quarantine and query plan practice,gcp/day-01-automotive-ingestion.md
+1,2026-11-26,3,Completed - all technical assessments,92.5,100,79.17,SQL QUALIFY and conditional aggregation; Python validation and exceptions; BigQuery IAM and ingestion,SQL DATE_DIFF syntax and DISTINCT grain; GCP performance and DQ,Review JOIN cardinality and date functions; implement DQ quarantine; Python Decimal edge cases,notes/day-01-assessment-summary.md
 2,2026-11-27,3,Not started,,,,,,,
 3,2026-11-28,5,Not started,,,,,,,
 4,2026-11-29,5,Not started,,,,,,,
