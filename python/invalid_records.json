@@ -1,0 +1,18 @@
+[
+    {
+        "vin": "VIN002",
+        "amount": ""
+    },
+    {
+        "vin": "VIN003",
+        "amount": "INVALID"
+    },
+    {
+        "vin": "VIN006",
+        "amount": "-20000"
+    },
+    {
+        "vin": "VIN008",
+        "amount": ""
+    }
+]
